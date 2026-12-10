@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sketchybarrc - SketchyBar config, run by sketchybar on start and on `sketchybar --reload`.
 # Colours come from the active theme via ~/.local/state/rice/palette.sh, which
-# `rice.sh apply` regenerates from the Ghostty theme file on every `theme` switch.
+# `rice.sh apply` regenerates from the active theme file on every `theme` switch.
 # Reference: https://felixkratz.github.io/SketchyBar/config/bar
 #
 # Layout (one bar per display, a floating "island" along the BOTTOM edge; the

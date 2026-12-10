@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ricelib.py - the Python half of the rice. Stdlib only. Called by rice.sh:
 
-  ricelib.py palette <ghostty-theme-file> <state-dir>
-      Parse a Ghostty theme and write palette.{sh,json,css} into <state-dir>.
+  ricelib.py palette <theme-file> <state-dir>        (a file from ~/.config/kitty/themes)
+      Parse a theme file and write palette.{sh,json,css} into <state-dir>.
   ricelib.py render <template> <out> <state-dir>
       Replace every {{NAME}} in <template> with the palette value NAME.
   ricelib.py accent <state-dir>
@@ -43,7 +43,7 @@ def saturation(h):
 
 # ----------------------------------------------------------------------------- palette
 def parse_theme(path):
-    """Ghostty theme -> dict. Lines look like `palette = 4=#58a6ff`, `background = #0d1117`."""
+    """Theme file -> dict. Lines look like `palette = 4=#58a6ff`, `background = #0d1117`."""
     pal, keys = {}, {}
     for line in open(path, encoding="utf-8"):
         line = line.strip()
@@ -56,7 +56,7 @@ def parse_theme(path):
         else:
             keys[k] = "#" + v.lstrip("#") if re.fullmatch(r"#?[0-9a-fA-F]{6}", v) else v
     if len(pal) != 16 or "background" not in keys or "foreground" not in keys:
-        sys.exit(f"ricelib: {path} is not a complete Ghostty theme (need 16 palette colours, background, foreground)")
+        sys.exit(f"ricelib: {path} is not a complete theme file (need 16 palette colours, background, foreground)")
     return pal, keys
 
 def build_palette(theme_name, path):

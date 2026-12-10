@@ -42,7 +42,7 @@ local function read_theme()
   return name
 end
 
--- Resolve any theme name (alias OR full Ghostty name, any case) to a scheme.
+-- Resolve any theme name (alias OR full theme-file name, any case) to a scheme.
 local function resolve(name)
   if not name then return DEFAULT end
   if MAP[name] then return MAP[name] end

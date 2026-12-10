@@ -10,7 +10,7 @@
 #   rice.sh style [smooth|pixel|shuffle|shuffle-pixel|<flavours>]  pick the wallpaper set for every Space (and apply it)
 #   rice.sh noctis-plugin   build + install the Noctis plugin that re-reads the rice's Noctis theme live (needs the .NET SDK)
 #
-# Design: the active Ghostty theme (chosen with the zsh `theme` command) is the
+# Design: the active theme file (chosen with the zsh `theme` command) is the
 # single source of truth. ricelib.py turns it into palette.{sh,json,css} under
 # ~/.local/state/rice, and every surface (SketchyBar, borders, wallpaper,
 # Firefox, Discord/Vencord, Chrome, Übersicht, Noctis, macOS accent) is rendered from
@@ -51,7 +51,7 @@ warn() { printf '%s  !%s %s\n' "$bold" "$reset" "$*" >&2; }
 die()  { printf 'rice: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-# Resolve a theme alias (github-dark, green, ...) or full Ghostty name to its file,
+# Resolve a theme alias (github-dark, green, ...) or full theme-file name to its file,
 # using the exact same lookup the zsh `theme` command uses.
 theme_file() { zsh -c 'source ~/.config/zsh/theme.zsh >/dev/null 2>&1; _theme_file "$1"' _ "$1"; }
 
@@ -179,7 +179,7 @@ apply() {
     done < "$FIREFOX/profiles.ini"
     info "firefox: userChrome.css written (restart Firefox)"
   else
-    warn "firefox: cannot read $FIREFOX (grant this terminal Full Disk Access, or run from Ghostty)"
+    warn "firefox: cannot read $FIREFOX (grant this terminal Full Disk Access, or run from kitty)"
   fi
 
   # Discord via Vencord: drop the theme and make it the enabled one.
