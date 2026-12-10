@@ -94,6 +94,18 @@ for km in viins vicmd; do
   bindkey -M $km '^[[F' end-of-line                     # End
 done
 
+# Alt keys in INSERT mode (left Option = Alt in Ghostty):
+#   Alt-.  last argument of the previous command; press again to go further back
+#   Alt-,  right after Alt-.: swap in the other words of that same command
+#   Alt-q  park the half-typed line, run something else, the line comes back
+#   Alt-f  forward one word = accept just the next word of an autosuggestion
+autoload -Uz copy-earlier-word
+zle -N copy-earlier-word
+bindkey -M viins '^[.' insert-last-word
+bindkey -M viins '^[,' copy-earlier-word
+bindkey -M viins '^[q' push-line-or-edit
+bindkey -M viins '^[f' forward-word
+
 # `v` in normal mode -> edit the command line in $EDITOR (vim); also Ctrl-X Ctrl-E
 autoload -Uz edit-command-line
 zle -N edit-command-line
@@ -170,7 +182,17 @@ export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {}'"
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
 
-# 3) syntax highlighting - MUST be sourced last
+# 3) you-should-use - type a full command that has an alias and it prints the
+#    alias under the output. Training wheels for aliases.zsh.
+#    `check_alias_usage` lists how often each alias actually gets used.
+[[ -f "$HOMEBREW_PREFIX/share/zsh-you-should-use/you-should-use.plugin.zsh" ]] && \
+  source "$HOMEBREW_PREFIX/share/zsh-you-should-use/you-should-use.plugin.zsh"
+YSU_MESSAGE_POSITION="after"    # below the command's output, right above the prompt
+# Never suggest these: vi/vim only exist for muscle memory (`v` is the short
+# one), cls (Ctrl-L beats typing either), z/zi (old zoxide names, see below).
+YSU_IGNORED_ALIASES=(vi vim cls z zi)
+
+# 4) syntax highlighting - MUST be sourced last
 [[ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
   source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
@@ -179,8 +201,14 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=245,italic'
 
 # -- Tool integrations ---------------------------------------------------------
-# zoxide - smarter cd (provides `z` and `zi`)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+# zoxide - makes `cd` itself smart. Real paths, `cd -`, `cd -2` behave exactly
+# like builtin cd; anything else jumps to the best frecency match (`cd dotf`,
+# `cd nvim lua`). `cdi` opens an fzf picker over all known dirs.
+# z/zi stay as aliases so old muscle memory still works.
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh --cmd cd)"
+  alias z='cd' zi='cdi'
+fi
 
 # direnv - per-directory env (.envrc): auto-load/unload venvs & vars on cd.
 # Hook runs on every prompt; must come after cd tooling (zoxide) above.

@@ -149,7 +149,6 @@ Unknown = ''
 Windows = ''
 
 
-
 [directory]
 format = '[─](fg:current_line)[](fg:green)[ ](fg:primary bg:green)[](fg:green bg:box)[ $read_only$truncation_symbol$path](bg:box)[](fg:box)'
 home_symbol = "󰉌 "

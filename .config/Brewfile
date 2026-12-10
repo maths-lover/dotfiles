@@ -53,6 +53,7 @@ brew "openjdk"             # JDK for jdtls (keg-only; PATH wired in .zprofile)
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "zsh-completions"
+brew "zsh-you-should-use"
 
 # -- Terminal emulator + GUI editor --------------------------------------------
 cask "ghostty"

@@ -22,7 +22,9 @@ alias vimdiff='nvim -d'
 
 # -- Git -----------------------------------------------------------------------
 alias g='git'
-alias gs='git status -sb'
+# Short + branch format comes from ~/.gitconfig (status.short/status.branch), so
+# plain `git status` matches too; `git status --long` for the full view.
+alias gs='git status'
 alias ga='git add'
 alias gaa='git add --all'
 alias gc='git commit'
@@ -88,3 +90,30 @@ alias tree='eza --tree --icons=auto --group-directories-first'
 # -- zellij (terminal multiplexer: a session per project) ----------------------
 alias zz='bat --style=plain "$XDG_CONFIG_HOME/zellij/CHEATSHEET.md" 2>/dev/null || cat "$XDG_CONFIG_HOME/zellij/CHEATSHEET.md"'
 # `zj` (function in functions.zsh) jumps to a project as a zellij session.
+
+# -- Global aliases (expand ANYWHERE on the line) ------------------------------
+# Not just in command position. UPPERCASE so they never clash with real args.
+#   ps aux G python     ->  ps aux | rg python
+#   curl -s $url J      ->  curl -s $url | jq
+#   rg -l TODO C        ->  rg -l TODO | pbcopy
+#   noisy-cmd NE        ->  noisy-cmd 2>/dev/null
+# Quote the letter ('G') if you ever need it as a literal argument.
+alias -g G='| rg'
+alias -g L='| less'
+alias -g J='| jq'
+alias -g C='| pbcopy'
+alias -g H='| head'
+alias -g NE='2>/dev/null'
+
+# -- Named directories (~name works in any path) -------------------------------
+#   cd ~dot    nvim ~cfg/zsh/.zshrc    cp notes.md ~dot/
+hash -d dot="$HOME/dotfiles"
+hash -d cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+hash -d dev="$HOME/Develop"
+
+# -- Batch rename (zmv) --------------------------------------------------------
+#   mmv *.jpeg *.jpg               rename every .jpeg to .jpg
+#   mmv -n *.jpeg *.jpg            dry run: print the renames, change nothing
+#   zmv '(*)-(*).md' '$2-$1.md'    full form: capture groups (quote both args)
+autoload -Uz zmv
+alias mmv='noglob zmv -W'
