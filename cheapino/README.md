@@ -57,7 +57,7 @@ Either hold **BOOT** and tap **RESET** on the RP2040-Zero, or tap **`QK_BOOT`**
 ```
 
 Home-row mods: `A`=Cmd `S`=Alt `D`=Ctrl `F`=Shift · mirror on `J K L ;`.
-Both Alt mods emit **Left-Alt** so Ghostty (`macos-option-as-alt = left`) and
+Both Alt mods emit **Left-Alt** so kitty (`macos_option_as_alt left`) and
 the zsh word-motions see it as Meta.
 
 ### 1 · NAV — hold left-middle thumb (over `SPC`)

@@ -43,7 +43,7 @@ All packages are declared in `~/.config/Brewfile`. Run `brew bundle --file
 
 | Cask | Purpose |
 |------|---------|
-| `ghostty` | terminal emulator |
+| `kitty` | terminal emulator (sessions, splits, tabs; see [kitty](13-kitty.md)) |
 | `font-monaspice-nerd-font` | Monaspace Nerd Fonts (see [Fonts](09-fonts.md)) |
 
 > Many tools are integrated into the shell — see

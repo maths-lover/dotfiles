@@ -20,8 +20,8 @@ the Java LSP are found).
 
 | Area | Setting |
 |------|---------|
-| Font | `Maple Mono NF` @ 16, set in `~/.config/neovide/config.toml` (matches Ghostty; ligatures + cursive italic + cv toggles) |
-| Padding | top/bottom 8, left/right 10 (mirrors Ghostty) |
+| Font | `Maple Mono NF` @ 16, set in `~/.config/neovide/config.toml` (matches kitty; ligatures + cursive italic + cv toggles) |
+| Padding | top/bottom 8, left/right 10 (mirrors the terminal) |
 | Opacity | 0.97 (subtle, like the terminal) |
 | Cursor | short animation, small trail, "railgun" particle effect |
 | Scrolling | smooth scroll + window position animation |
@@ -48,7 +48,7 @@ terminal. See [Theme sync](09-theme-sync.md).
 
 The GUI font is set in **`~/.config/neovide/config.toml`** (stowed) rather than
 `guifont`, because that's the only place Neovide accepts OpenType features. It
-matches Ghostty's Maple Mono NF exactly:
+matches kitty's Maple Mono NF exactly:
 
 ```toml
 [font]

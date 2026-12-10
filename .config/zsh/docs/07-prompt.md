@@ -8,14 +8,14 @@ connected capsule "pills" split by a `$fill`: **context on the left** (OS,
 directory, git) and **toolchains / status / clock on the right**. On a bare TTY
 or over SSH it drops to a plain ASCII fallback (see below).
 
-Colours are **palette roles**, so the prompt follows the active Ghostty theme
+Colours are **palette roles**, so the prompt follows the active terminal theme
 and the `theme` switcher. Four palettes exist — generic `[palettes.theme-dark]`
 / `[palettes.theme-light]` (ANSI roles, no hex) and GitHub-specific
 `[palettes.github-dark]` / `[palettes.github-light]` (Primer hex tokens for
 panel/frame) — and the `theme` command flips the active `palette = '...'` line
 on every switch (see "Colours" below). The old rose-pine
 role *names* are kept (`orange`, `cyan`, `box`, `current_line`, …) but now map to
-ANSI. Every glyph is a **Nerd Font** glyph (Ghostty uses MonaspiceNe).
+ANSI. Every glyph is a **Nerd Font** glyph (the terminal font is a Nerd Font).
 
 ## Line 1 — left side (context)
 
@@ -108,7 +108,7 @@ text (`$path`, `$branch`, …) is unstyled default-fg on `bg:box`, so `box` is
 the contrast-critical role everywhere.
 
 `theme-dark` / `theme-light` are **generic ANSI palettes** (no hex) that follow
-any Ghostty theme. Light themes invert accent semantics (their `bright-*`
+any theme file. Light themes invert accent semantics (their `bright-*`
 slots are text colours, not panel colours), hence the split:
 
 | role | `theme-dark` | `theme-light` |
@@ -139,7 +139,7 @@ rosepine-dawn`, or hard-code hex values in a palette.
 ## Nerd Font
 
 Every icon (and the powerline separator caps) is a Nerd Font glyph in
-**MonaspiceNe Nerd Font Mono** (the Ghostty font — see [Fonts](09-fonts.md)).
+**MonaspiceNe Nerd Font Mono** (the terminal font — see [Fonts](09-fonts.md)).
 Without a Nerd Font they render as boxes — which is why the TTY/SSH fallback
 above exists. Note: the cap glyphs are stored as exact bytes; if you hand-edit
 them and they vanish, re-inject with `perl -CSD` (see the config header).

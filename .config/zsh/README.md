@@ -1,7 +1,7 @@
 # Zsh Setup
 
 A fast, modern, hacker-flavored zsh configuration for macOS (Apple Silicon), built
-around **Homebrew**, **Starship**, **Ghostty**, **neovim**, and a suite of Rust/Go
+around **Homebrew**, **Starship**, **kitty**, **neovim**, and a suite of Rust/Go
 CLI tools. Config lives under `~/.config` (XDG), the shell runs in **vim mode**, the
 prompt is a custom **HUD**, and the colorscheme is **switchable live** (light/dark).
 
@@ -9,13 +9,13 @@ prompt is a custom **HUD**, and the colorscheme is **switchable live** (light/da
 |---|---|
 | **Editor** | neovim (`$EDITOR`, man pages) |
 | **Prompt** | Starship — two-line HUD |
-| **Terminal** | Ghostty + Monaspace Nerd Fonts |
+| **Terminal** | kitty (sessions, splits) + Nerd Fonts |
 | **Startup** | ~0.05s |
 
 ## Install (new machine)
 
 ```sh
-git clone <your-dotfiles-repo> ~/.config   # must contain zsh/, ghostty/, Brewfile, starship.toml
+git clone <your-dotfiles-repo> ~/.config   # must contain zsh/, kitty/, Brewfile, starship.toml
 ~/.config/zsh/setup_zsh.sh                 # idempotent installer
 exec zsh
 ```

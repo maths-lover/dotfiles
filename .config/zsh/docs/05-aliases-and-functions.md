@@ -79,7 +79,7 @@ Defined in `aliases.zsh` and `functions.zsh`.
 ## Scratchpad (`scratch`)
 
 `scratch` is a script in `~/.local/bin` (not a shell function). It opens quick,
-persistent note files in Neovide — or in nvim inside a throwaway ghostty window
+persistent note files in Neovide — or in nvim inside a throwaway kitty window
 (`-t`). Notes live in `~/Documents/ScratchpadNotes` (untracked) and stick around;
 reopen to continue where you left off.
 
@@ -89,7 +89,7 @@ reopen to continue where you left off.
 | `scratch <name>` | open/create `<name>` (`.txt` unless you give an extension) |
 | `scratch ideas.md` | name a `*.md` file for markdown highlighting |
 | `scratch -p` | fuzzy-pick an existing pad (fzf, bat preview) |
-| `scratch -t [name]` | open in nvim in a new ghostty window (self-closes on `:q`) |
+| `scratch -t [name]` | open in nvim in a new kitty window (self-closes on `:q`) |
 | `scratch -l` | list existing pads |
 
 Autosave writes on focus-loss, buffer-switch and quit; a manual `:w` still works.

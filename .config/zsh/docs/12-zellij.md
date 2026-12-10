@@ -1,8 +1,13 @@
 [Documentation index](README.md)
 
-# 12. zellij (terminal multiplexer)
+# 12. zellij (terminal multiplexer) — legacy
 
-zellij is the terminal multiplexer in this setup: persistent sessions, panes,
+> **Superseded by [kitty sessions](13-kitty.md).** zellij is still installed and
+> this config still works (`zj`, `zz`, Ctrl-f are untouched), but the daily
+> driver is now kitty's own sessions, splits and tabs. Kept for reference and
+> for machines where only zellij is available.
+
+zellij is a terminal multiplexer: persistent sessions, panes,
 and tabs, like tmux but with a discoverable UI. Config lives in
 `~/.config/zellij/config.kdl`.
 
@@ -73,11 +78,10 @@ No launch alias needed: use `zj`, or plain `zellij` / `zellij attach -c <name>`.
 
 Config is `~/.config/zellij/config.kdl`. This repo sets only
 `default_mode "locked"` and a custom `ansi` theme that maps zellij's colors to
-terminal palette indices 0–15, so zellij always matches the active Ghostty
+terminal palette indices 0–15, so zellij always matches the active terminal
 theme (same trick as eza/bat/fzf — see [Themes](08-themes.md)). Zellij keeps
-OSC palette changes per pane instead of forwarding them to Ghostty, so running
-`theme <name>` inside zellij writes the Ghostty config and reloads it
-(Cmd+Shift+, by hand, or automatically once Ghostty has Accessibility access).
+OSC palette changes per pane instead of forwarding them to the terminal, so
+running `theme <name>` inside zellij goes through kitty's theme.conf + reload.
 Everything else is zellij defaults.
 
 ## Remote: work machine runs tmux, not zellij
@@ -105,7 +109,7 @@ Rule of thumb: **command -> plain ssh. session -> remote tmux.**
 
 tmux copy reaches the Mac clipboard via OSC52 (`set -g set-clipboard on` in
 remote `~/.tmux.conf`): tmux copy-mode -> ssh -> locked zellij (passes escape
-sequences through) -> Ghostty -> macOS clipboard.
+sequences through) -> kitty -> macOS clipboard.
 
 ## Remote: zellij on both ends (nested zellij)
 

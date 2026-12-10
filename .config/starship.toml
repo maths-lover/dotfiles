@@ -34,7 +34,7 @@ add_newline = true
 # switch (sed on this file); starship re-reads config per prompt draw.
 #
 # theme-dark / theme-light = GENERIC ANSI palettes (no hex) that follow any
-# Ghostty theme: dark uses bright-* accent caps with dark text and a
+# Terminal theme: dark uses bright-* accent caps with dark text and a
 # bright-black panel; light uses normal accent slots with light text and a
 # bright-white panel (light themes' bright-* slots are text colors, not caps).
 #

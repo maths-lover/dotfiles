@@ -4,7 +4,7 @@
 #   git clone <repo> ~/dotfiles && ~/dotfiles/install.sh
 #
 # Idempotent: installs Homebrew + Stow if missing, symlinks the configs into ~,
-# then runs setup_zsh.sh (tools, fonts, Ghostty, fzf-tab, ~/.zshenv bootstrap).
+# then runs setup_zsh.sh (tools, fonts, kitty, fzf-tab, ~/.zshenv bootstrap).
 
 set -euo pipefail
 DOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -114,7 +114,7 @@ if [[ ! -f "$HOME/.ssh/config.local" ]]; then
   chmod 600 "$HOME/.ssh/config.local"
 fi
 
-# 5. Install everything else (tools, fonts, Ghostty, fzf-tab, ~/.zshenv)
+# 5. Install everything else (tools, fonts, kitty, fzf-tab, ~/.zshenv)
 info "Running setup_zsh.sh..."
 "$HOME/.config/zsh/setup_zsh.sh"
 

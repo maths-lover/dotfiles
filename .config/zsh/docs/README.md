@@ -16,7 +16,8 @@ to a topic.
 | 9 | [Fonts](09-fonts.md) | Monaspace Nerd Fonts |
 | 10 | [Troubleshooting](10-troubleshooting.md) | Common problems and fixes |
 | 11 | [Neovim](11-neovim.md) | Editor config: structure, theme-sync, languages, Neovide |
-| 12 | [zellij](12-zellij.md) | Terminal multiplexer: sessions, panes, the `zj` project switcher |
+| 12 | [zellij](12-zellij.md) | Legacy multiplexer notes (still installed, superseded by kitty sessions) |
+| 13 | [kitty](13-kitty.md) | The terminal: sessions per project (`ks`, Cmd+S), splits, tabs, remote hosts |
 
 ---
 

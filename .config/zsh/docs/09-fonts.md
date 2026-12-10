@@ -17,7 +17,7 @@ cask "font-commit-mono-nerd-font"
 
 The Nerd Font project shortens the Monaspace cut names (Neon→Ne, Argon→Ar,
 Krypton→Kr, Radon→Rn, Xenon→Xe). The terminal uses three cuts for visual flair —
-configured in `~/.config/ghostty/config`:
+configured in `~/.config/kitty/kitty.conf`:
 
 | Role | Family | Monaspace cut |
 |------|--------|---------------|
@@ -32,15 +32,14 @@ font — see the Maple section below (the current pick).
 
 > The **Mono** variant is used so Nerd Font icons occupy a single cell — correct for
 > a terminal. To verify what's installed:
-> `ghostty +list-fonts | grep Monaspice`
+> `kitten choose-fonts` (or `fc-list | grep Monaspice`)
 
 ## Maple Mono (current font) — features & cursive italic
 
 Maple Mono NF is the active font, with a feature set generated at the
-[maple-font site](https://font.subf.dev) and mirrored into `ghostty/config`,
-`kitty/kitty.conf` (one `font_features` line per face, keyed by PostScript name)
-and `~/.config/neovide/config.toml` (identical lists — the source of truth).
-The `font` switcher rewrites the family lines in both terminal configs.
+[maple-font site](https://font.subf.dev) and mirrored into `kitty/kitty.conf`
+(one `font_features` line per face, keyed by PostScript name) and
+`~/.config/neovide/config.toml` (identical lists — the source of truth).
 Enabled:
 
 - **Tags:** `calt` renders `TODO: FIXME: NOTE: INFO: WARN: HACK: ERROR: DEBUG:
@@ -72,15 +71,14 @@ Fine-tune with more OpenType tags (`font-feature = <tag>`):
   double-story `g` · `cv61` straight-tail `, ;` · `cv62` open `?` · `cv63`/`cv64`
   `<=` styles · `cv65` handwriting `&` · `cv66` pipe arrows.
 - **Italic-only** `cv31`–`cv44` swap individual cursive letters (italic `a`, `f`,
-  `k`, `l`, `x`, `y`, `g`, …). Full names: `ghostty +show-config` or the
+  `k`, `l`, `x`, `y`, `g`, …). Full names: the
   [Maple font docs](https://github.com/subframe7536/maple-font).
 
 ## Switching fonts (`font`)
 
 Try fonts fast with the **`font`** helper (`font.zsh`, mirrors `theme`): it
-rewrites the `font-family*` lines in `ghostty/config` and remembers the choice in
-`.active-font`. Ghostty can't reload from the shell, so after switching press
-**`Cmd+Shift+,`** (the `reload_config` keybind) to see it.
+rewrites the font lines in `kitty/kitty.conf`, remembers the choice in
+`.active-font` and reloads every running kitty, so the change shows at once.
 
 ```sh
 font list          # show current + all options

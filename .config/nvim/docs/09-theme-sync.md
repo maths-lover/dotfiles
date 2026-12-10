@@ -28,7 +28,7 @@ and the editor always match. Implemented in `lua/config/theme.lua`.
 | rose-pine / rose-pine-dawn | rose-pine / rose-pine-dawn | dark / light |
 | github-dark / github-light | github_dark_default / github_light_default | dark / light |
 
-The resolver is family-aware: it also handles full Ghostty theme names (for
+The resolver is family-aware: it also handles full theme-file names (for
 example "Rose Pine Dawn", "Catppuccin Mocha") and infers light vs dark from the
 name. Terminal-only neon themes (cyberpunk, homebrew, matrix) fall back to a rich
 dark scheme.

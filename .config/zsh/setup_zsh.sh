@@ -4,7 +4,7 @@
 # Idempotent: safe to re-run. It will
 #   1. install the Xcode Command Line Tools (if missing)
 #   2. install Homebrew (if missing)
-#   3. install every CLI tool, zsh plugin, Ghostty, and the Monaspace Nerd Font
+#   3. install every CLI tool, zsh plugin, kitty, and the Monaspace Nerd Font
 #      from ~/.config/Brewfile
 #   4. vendor the fzf-tab plugin
 #   5. wire up ~/.zshenv so zsh reads its config from ~/.config/zsh (ZDOTDIR)
@@ -55,7 +55,7 @@ fi
 eval "$("$BREW" shellenv)"
 ok "Homebrew ready ($BREW)"
 
-# -- 3. Packages, plugins, Ghostty, fonts (via Brewfile) -----------------------
+# -- 3. Packages, plugins, kitty, fonts (via Brewfile) -------------------------
 if [[ -f "$BREWFILE" ]]; then
   info "Installing everything from $BREWFILE ..."
   # Homebrew >= 6 requires third-party taps to be trusted before install;
@@ -113,8 +113,8 @@ cat <<DONE
 ${green}${bold}All set!${reset}
 
 Next steps:
-  * Open ${bold}Ghostty${reset} (installed in /Applications). It already uses the
-    MonaspiceNe Nerd Font + your colorscheme from ~/.config/ghostty/config.
+  * Open ${bold}kitty${reset} (installed in /Applications). It already uses the
+    Nerd Font + your colorscheme from ~/.config/kitty (run `theme` to switch).
   * Start a new shell:  ${bold}exec zsh${reset}
   * Switch colorscheme any time with:  ${bold}theme list${reset}  /  ${bold}theme <name>${reset}
   * If a glyph looks wrong, set your terminal font to "MonaspiceNe Nerd Font Mono".
@@ -122,6 +122,6 @@ Next steps:
 Config locations:
   * zsh        ~/.config/zsh/{.zshenv,.zprofile,.zshrc,aliases.zsh,functions.zsh}
   * prompt     ~/.config/starship.toml
-  * ghostty    ~/.config/ghostty/config
+  * kitty      ~/.config/kitty/kitty.conf
   * packages   ~/.config/Brewfile
 DONE

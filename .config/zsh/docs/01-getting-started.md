@@ -21,7 +21,7 @@ configs, then runs `setup_zsh.sh`.
 1. Installs the **Xcode Command Line Tools** (if missing).
 2. Installs **Homebrew** (if missing).
 3. Runs `brew bundle` against `~/.config/Brewfile` — all CLI tools, zsh plugins,
-   **Ghostty**, and the **Monaspace Nerd Font**.
+   **kitty**, and the **Monaspace Nerd Font**.
 4. Vendors the **`fzf-tab`** plugin (not in Homebrew).
 5. Creates runtime dirs (`~/.local/state/zsh`, `~/.cache/zsh`, `~/.local/bin`).
 6. Writes the **`~/.zshenv` bootstrap** that points zsh at `~/.config/zsh`.
@@ -35,7 +35,6 @@ It backs up any existing `~/.zshenv` before writing, and is safe to re-run any t
 |--------|-----------|
 | any zsh file (`.zshrc`, `aliases.zsh`, …) | `exec zsh` (or the `reload` alias) |
 | `starship.toml` | next prompt (instant) |
-| `ghostty/config` | `Cmd+Shift+,` in Ghostty (or restart) |
 | `kitty/kitty.conf` | `Cmd+Shift+,` in kitty, or `pkill -USR1 -x kitty` (every window reloads) |
 
 ## Maintenance

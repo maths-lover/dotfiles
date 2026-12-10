@@ -9,14 +9,17 @@ so changing the terminal's 16-color palette re-themes the whole stack at once. T
 `theme` command (in `theme.zsh`):
 
 1. Recolors the **current** window instantly via **OSC escape sequences**.
-2. Persists the choice to `~/.config/ghostty/config` so **new windows match**.
-3. Renders the same theme as kitty colours into `~/.config/kitty/theme.conf`
-   (included by `kitty.conf`, with the tab-bar colours and opacity) and reloads
-   every running kitty with `SIGUSR1`, so kitty follows without any setup.
-4. Records the current theme in `~/.config/zsh/.active-theme`.
+2. Renders the theme as kitty colours into `~/.config/kitty/theme.conf`
+   (included by `kitty.conf`, with the tab-bar colours and per-theme opacity)
+   and reloads every running kitty with `SIGUSR1`, so **every window and new
+   windows match**.
+3. Records the current theme in `~/.config/zsh/.active-theme` (neovim and the
+   desktop rice read it).
 
-Theme definitions are read straight from Ghostty's bundled theme files, so any of
-its 200+ themes works.
+Theme definitions are the files in `~/.config/kitty/themes/` (one per scheme, a
+simple `palette = N=#hex` format, see the README there). `theme import "<kitty
+theme name>"` converts any of kitty's ~300 bundled themes (`kitten themes`) into
+one, so the catalogue is as big as you want.
 
 ## Usage
 
@@ -27,15 +30,15 @@ theme gruvbox-light # a light scheme
 theme dark          # default dark   (github-dark)
 theme light         # default light  (github-light)
 theme toggle        # flip dark ⇄ light
-theme "Rose Pine"   # any Ghostty theme name (quote spaces)
+theme "Rose Pine"   # any file name in ~/.config/kitty/themes (quote spaces)
+theme browse        # fzf over every theme file, Enter applies
+theme import "Catppuccin-Mocha" mocha   # add one of kitty's themes (then alias it)
 ```
 
 Tab-completion is available for the aliases and sub-commands.
 
-**Auto-reload:** Ghostty does not watch its config, so `theme` sends the
-`reload_config` keybind (Cmd+Shift+,) through System Events. One-time setup:
-System Settings > Privacy & Security > Accessibility > enable Ghostty. Without
-it, `theme` prints a hint and you press Cmd+Shift+, yourself.
+**Reload:** nothing to do. `theme` rewrites `kitty/theme.conf` and signals every
+running kitty, which re-reads its config.
 
 ## Bundled aliases
 
@@ -59,9 +62,8 @@ Add your own alias by editing `THEME_ALIASES` in `theme.zsh`.
 
 ## Notes
 
-- Live switching recolors the **current** window only; other open Ghostty windows
-  update when they next launch (they read the persisted Ghostty config). kitty
-  windows all reload at once.
+- Every kitty window reloads at once; the OSC recolour of the current window is
+  just the instant part.
 - zellij renders its own UI, so OSC sequences never reach it directly; instead its custom theme in `config.kdl` maps colors to ANSI palette indices 0-15, so zellij follows the host palette (and this switcher) automatically.
 - starship can't follow light/dark with one fixed palette (light themes invert `bright-*` semantics), so it ships four palettes in `starship.toml`: generic `theme-dark`/`theme-light` (ANSI roles) plus `github-dark`/`github-light` (Primer hex tokens for panel/frame, accents stay on the theme's own slots). The `theme` command picks the right one on every switch; applies on the next prompt draw.
 

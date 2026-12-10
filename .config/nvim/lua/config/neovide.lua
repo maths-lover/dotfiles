@@ -6,7 +6,7 @@ if not vim.g.neovide then return end
 -- features, so it lives there instead of `guifont` to avoid two sources of truth.
 -- Maple's cursive Italic face + ligatures render automatically.
 
--- Padding (mirrors Ghostty)
+-- Padding (mirrors the terminal)
 vim.g.neovide_padding_top = 8
 vim.g.neovide_padding_bottom = 8
 vim.g.neovide_padding_left = 10
