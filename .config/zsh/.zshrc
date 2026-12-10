@@ -94,7 +94,7 @@ for km in viins vicmd; do
   bindkey -M $km '^[[F' end-of-line                     # End
 done
 
-# Alt keys in INSERT mode (left Option = Alt in Ghostty):
+# Alt keys in INSERT mode (left Option = Alt in kitty):
 #   Alt-.  last argument of the previous command; press again to go further back
 #   Alt-,  right after Alt-.: swap in the other words of that same command
 #   Alt-q  park the half-typed line, run something else, the line comes back
@@ -236,15 +236,18 @@ export EZA_COLORS="da=90:di=34:ex=32:ln=36:ur=33:uw=31:ux=32:ue=32:gr=33:gw=31:g
 # -- Colorscheme switcher (theme <name> | dark | light | toggle | list) --------
 [[ -f "$ZDOTDIR/theme.zsh" ]] && source "$ZDOTDIR/theme.zsh"
 
-# -- Font switcher (font <name> | next | list) - reload Ghostty with ⌘⇧, -------
+# -- Font switcher (font <name> | next | list) - kitty reloads by itself -------
 [[ -f "$ZDOTDIR/font.zsh" ]] && source "$ZDOTDIR/font.zsh"
+
+# -- kitty sessions (ks | ks <project> | ks save ... ; Alt-s) -------------------
+[[ -f "$ZDOTDIR/sessions.zsh" ]] && source "$ZDOTDIR/sessions.zsh"
 
 # -- Aliases & functions -------------------------------------------------------
 [[ -f "$ZDOTDIR/aliases.zsh" ]]   && source "$ZDOTDIR/aliases.zsh"
 [[ -f "$ZDOTDIR/functions.zsh" ]] && source "$ZDOTDIR/functions.zsh"
 
 # -- Prompt (must be last so it isn't clobbered) -------------------------------
-# Fancy ANSI powerline prompt (starship.toml) in Ghostty; a plain ASCII fallback
+# Fancy ANSI powerline prompt (starship.toml) in kitty; a plain ASCII fallback
 # (starship-plain.toml) on bare TTYs and SSH sessions, where Nerd Font glyphs and
 # powerline pills don't render reliably. Both are theme-aware (ANSI palette).
 # Vim NORMAL mode swaps the sigil via starship's own keymap hook.
@@ -259,7 +262,7 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 [[ -f "$ZDOTDIR/local.zsh" ]] && source "$ZDOTDIR/local.zsh"
 
 # -- Startup greeting -----------------------------------------------------------
-# Bare Ghostty: a random xkcd comic (inline image, fetched in the background so
+# Bare kitty: a random xkcd comic (inline image, fetched in the background so
 # the shell stays instant). Nothing inside zellij/tmux or over SSH.
 # Disable in local.zsh with XKCD_NO_GREETING=1.
 _startup_greeting

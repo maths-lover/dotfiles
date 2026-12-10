@@ -1,0 +1,15 @@
+# Template for a new project session, rendered by `ks` (zsh/sessions.zsh) into
+# ~/.local/share/kitty/sessions/<name>.kitty-session. $NAME and $DIR are
+# replaced; everything else is kitty session syntax
+# (https://sw.kovidgoyal.net/kitty/sessions/). Once the session exists, change
+# it by working in it and pressing Cmd+S s (or `ks save`), or edit the file.
+
+# One macOS window per project, titled after it.
+os_window_title $NAME
+# Every window in this tab starts in the project directory.
+cd $DIR
+# splits = Cmd+D / Cmd+Shift+D panes; stack = Cmd+Shift+Z zoom.
+enabled_layouts splits,stack
+layout splits
+launch --title $NAME
+focus

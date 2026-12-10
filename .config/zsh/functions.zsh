@@ -240,8 +240,8 @@ _xkcd_print() {
   rm -f "$tmp"
 }
 
-# xkcd - show a comic inline. Bare Ghostty auto-detects kitty graphics and
-# gets a real image; zellij (no graphics protocol) falls back to ANSI block art.
+# xkcd - show a comic inline. Bare kitty gets a real image (kitty graphics);
+# zellij (no graphics protocol) falls back to ANSI block art.
 # Needs curl, jq, chafa.
 #   xkcd            # random comic
 #   xkcd 327        # comic #327
@@ -272,7 +272,7 @@ _xkcd_ready() {
 }
 
 # _startup_greeting - shell-open greeting.
-#   * bare Ghostty: a random xkcd comic as a real kitty-graphics image, fetched
+#   * bare kitty: a random xkcd comic as a real kitty-graphics image, fetched
 #     in the BACKGROUND and painted above the prompt when ready (see _xkcd_ready)
 #     so the shell stays instant.
 #   * zellij/tmux/SSH: silent (a comic per pane would be noise; `xkcd` still
@@ -290,8 +290,9 @@ _startup_greeting() {
   [[ -z ${XKCD_NO_GREETING:-} ]] || return
   [[ -z ${SSH_TTY:-} && -z ${SSH_CONNECTION:-} ]] || return
 
-  # Bare Ghostty only (no greeting inside zellij/tmux panes).
-  [[ ${TERM_PROGRAM:-} == ghostty || -n ${GHOSTTY_RESOURCES_DIR:-} ]] || return
+  # Bare kitty only (no greeting inside zellij/tmux panes). kitty sets no
+  # TERM_PROGRAM; KITTY_WINDOW_ID is its marker.
+  [[ -n ${KITTY_WINDOW_ID:-} ]] || return
   [[ -z ${TMUX:-} && -z ${ZELLIJ:-} ]] || return
   _xkcd_bg_image
 }

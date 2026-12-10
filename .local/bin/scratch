@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scratch — open a quick-notes scratchpad in Neovide (GUI) or nvim-in-ghostty.
+# scratch — open a quick-notes scratchpad in Neovide (GUI) or nvim-in-kitty.
 #
 # Files live in ~/Documents/ScratchpadNotes (override $SCRATCH_DIR). They are
 # plain .txt by default (set $SCRATCH_EXT=md, or name a file *.md, for markdown
@@ -15,11 +15,11 @@
 #   scratch todo           # open/create todo.txt
 #   scratch ideas.md       # explicit extension -> markdown highlight
 #   scratch -p             # fuzzy-pick an existing scratch file (fzf)
-#   scratch -t             # open in nvim inside a new ghostty window instead
+#   scratch -t             # open in nvim inside a new kitty window instead
 #   scratch -l             # list existing scratch files
 #
 # Options:
-#   -t, --terminal   Use nvim in a new ghostty window (default: Neovide GUI)
+#   -t, --terminal   Use nvim in a new kitty window (default: Neovide GUI)
 #   -p, --pick       Fuzzy-pick an existing file with fzf
 #   -l, --list       List scratch files and exit
 #   -h, --help       Show this help
@@ -108,10 +108,16 @@ fi
 
 # --- launch ---------------------------------------------------------------
 if [[ "$TERMINAL" -eq 1 ]]; then
-  # New ghostty window; ghostty's quit-after-last-window-closed=true makes it
-  # self-close when nvim quits. -n forces a fresh instance so --args is honored.
-  info "scratch (nvim/ghostty): $file"
-  open -na Ghostty --args -e "$NVIM" ${nvim_args[@]+"${nvim_args[@]}"} "$file"
+  # New kitty macOS window that closes when nvim quits. From inside kitty, ask
+  # the running instance (remote control over KITTY_LISTEN_ON); otherwise start
+  # one (-n: a fresh instance so --args is honoured).
+  info "scratch (nvim/kitty): $file"
+  if [[ -n "${KITTY_LISTEN_ON:-}" ]] && command -v kitten >/dev/null 2>&1; then
+    kitten @ launch --type=os-window --os-window-title scratch --cwd "$SCRATCH_DIR" \
+      "$NVIM" ${nvim_args[@]+"${nvim_args[@]}"} "$file" >/dev/null
+  else
+    open -na kitty --args --title scratch -d "$SCRATCH_DIR" "$NVIM" ${nvim_args[@]+"${nvim_args[@]}"} "$file"
+  fi
 else
   # Neovide GUI. File goes BEFORE `--` (neovide only opens FILES_TO_OPEN there;
   # a path after `--` is passed raw and silently NOT loaded). --grid forces a
